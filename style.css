@@ -2532,6 +2532,7 @@ h1 {
   }
 
   .wa {
+    bottom: 4rem;
     padding: .7rem 1rem;
     font-size: .88rem
   }

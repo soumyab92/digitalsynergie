@@ -155,4 +155,82 @@
       form.reset();
     });
   });
+
+  // Startup strategy plan popup
+  if (!d.getElementById('pmodal')) {
+    var pm = d.createElement('div');
+    pm.className = 'pmodal';
+    pm.id = 'pmodal';
+    pm.setAttribute('role', 'dialog');
+    pm.setAttribute('aria-modal', 'true');
+    pm.setAttribute('aria-labelledby', 'pm-title');
+    pm.innerHTML =
+      '<div class="pback" data-pclose></div>' +
+      '<div class="pbox">' +
+        '<button class="px" type="button" data-pclose aria-label="Close popup">&times;</button>' +
+        '<div class="pmedia"><img src="assets/images/popup-visual.png" alt="Digital Synergie real estate marketing campaign"></div>' +
+        '<div class="pform-wrap">' +
+          '<h2 id="pm-title">Your Brand Deserves A Fresh Marketing Approach</h2>' +
+          '<form class="pform" action="#" method="post">' +
+            '<input type="text" name="name" placeholder="Your Name" aria-label="Your Name" required>' +
+            '<input type="email" name="email" placeholder="Your Email" aria-label="Your Email" required>' +
+            '<input type="tel" name="phone" placeholder="Your Phone" aria-label="Your Phone" required>' +
+            '<input type="url" name="website" placeholder="Company Website URL" aria-label="Company Website URL">' +
+            '<select name="budget" aria-label="Monthly AD Budget (INR)" required>' +
+              '<option value="" disabled selected>Monthly AD Budget (INR)</option>' +
+              '<option>Below 50K</option><option>Below 1 Lakh</option><option>Below 2 Lakh</option>' +
+              '<option>Below 5 Lakh</option><option>Below 10 Lakh</option><option>Above 10 Lakh</option>' +
+            '</select>' +
+            '<textarea name="message" placeholder="Your Message" aria-label="Your Message"></textarea>' +
+            '<button class="btn" type="submit">GET FREE STRATEGY PLAN <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>' +
+          '</form>' +
+        '</div>' +
+      '</div>';
+    d.body.appendChild(pm);
+
+    var pLastFocus;
+    function openP() {
+      pLastFocus = d.activeElement;
+      pm.classList.add('open');
+      d.body.classList.add('lock');
+      var px = pm.querySelector('.px');
+      if (px) px.focus();
+    }
+    function closeP() {
+      if (!pm.classList.contains('open')) return;
+      pm.classList.remove('open');
+      d.body.classList.remove('lock');
+      try { sessionStorage.setItem('ds_popup_seen', '1'); } catch (err) {}
+      if (pLastFocus) pLastFocus.focus();
+    }
+
+    pm.querySelectorAll('[data-pclose]').forEach(function (b) {
+      b.addEventListener('click', closeP);
+    });
+    addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeP();
+    });
+
+    var pf = pm.querySelector('.pform');
+    pf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = pf.querySelector('input[type="email"]');
+      var msg = pf.querySelector('.form-msg');
+      if (!msg) {
+        msg = d.createElement('p');
+        msg.className = 'form-msg';
+        msg.setAttribute('role', 'status');
+        pf.appendChild(msg);
+      }
+      msg.textContent = 'Thank you' + (email && email.value ? ' (' + email.value + ')' : '') + '! Your strategy plan request has been received.';
+      pf.reset();
+      try { sessionStorage.setItem('ds_popup_seen', '1'); } catch (err) {}
+    });
+
+    var seen = false;
+    try { seen = sessionStorage.getItem('ds_popup_seen') === '1'; } catch (err) {}
+    if (!seen) {
+      setTimeout(openP, 700);
+    }
+  }
 })();

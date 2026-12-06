@@ -2465,6 +2465,167 @@ h1 {
   font-weight: 600
 }
 
+/* startup strategy popup */
+.pmodal {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .35s, visibility 0s .35s
+}
+
+.pmodal.open {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s
+}
+
+.pback {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 8, 24, .74);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px)
+}
+
+.pbox {
+  position: relative;
+  width: min(920px, 100%);
+  max-height: min(92vh, 760px);
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: .95fr 1.05fr;
+  gap: 2rem;
+  align-items: center;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-radius: 26px;
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, .45);
+  transform: translateY(20px) scale(.96);
+  transition: transform .45s var(--ease)
+}
+
+.pmodal.open .pbox {
+  transform: none
+}
+
+.px {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--mist);
+  color: var(--navy);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s, color .2s
+}
+
+.px:hover {
+  background: var(--navy);
+  color: #fff
+}
+
+.pmedia {
+  display: grid;
+  place-items: center;
+  padding: 1rem
+}
+
+.pmedia img {
+  width: 100%;
+  max-width: 340px;
+  height: auto
+}
+
+.pform-wrap h2 {
+  font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+  line-height: 1.12;
+  color: var(--navy);
+  margin-bottom: 1.25rem;
+  padding-right: 2rem
+}
+
+.pform {
+  display: grid;
+  gap: .75rem
+}
+
+.pform input,
+.pform select,
+.pform textarea {
+  width: 100%;
+  padding: .85rem 1.05rem;
+  font: inherit;
+  font-size: .95rem;
+  color: var(--text);
+  background: #f4f5f8;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition: border-color .2s, background .2s
+}
+
+.pform textarea {
+  resize: vertical;
+  min-height: 92px
+}
+
+.pform input:focus,
+.pform select:focus,
+.pform textarea:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--gold)
+}
+
+.pform .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  width: 100%;
+  margin-top: .25rem;
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+  letter-spacing: .03em
+}
+
+.pform .btn:hover {
+  background: var(--grad);
+  color: var(--ink);
+  border-color: transparent
+}
+
+.pform .btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none
+}
+
+@media (max-width:780px) {
+  .pbox {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.5rem
+  }
+
+  .pmedia {
+    display: none
+  }
+}
+
 @media (max-width:960px) {
   .cards,
   .cards-2,

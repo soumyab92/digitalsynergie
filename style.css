@@ -225,8 +225,24 @@ h3 {
   transition: color .2s
 }
 
-.links a:not(.btn):hover {
+.links a:not(.btn):hover,
+.links a[aria-current="page"] {
   color: var(--gold)
+}
+
+.links a[aria-current="page"] {
+  position: relative
+}
+
+.links a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--grad)
 }
 
 .burger {
@@ -452,7 +468,8 @@ body.lock {
     transition: color .2s, padding .3s
   }
 
-  .drawer nav a:hover {
+  .drawer nav a:hover,
+  .drawer nav a[aria-current="page"] {
     color: var(--gold);
     padding-left: .5rem
   }
@@ -1610,7 +1627,9 @@ h1 {
   padding: 2.25rem;
   background: #fff;
   color: var(--text);
-  border-top: 3px solid var(--gold)
+  border-radius: 22px;
+  border-top: 4px solid var(--gold);
+  box-shadow: 0 24px 60px rgba(4, 8, 24, .28)
 }
 
 .form label {
@@ -1629,7 +1648,7 @@ h1 {
   color: var(--text);
   background: var(--mist);
   border: 1px solid var(--lineD);
-  border-radius: 2px
+  border-radius: 10px
 }
 
 .form input:focus,
@@ -1757,7 +1776,12 @@ h1 {
 .foot-cta .btn svg {
   width: 16px;
   height: 16px;
-  flex: none
+  flex: none;
+  transition: transform .25s var(--ease)
+}
+
+.foot-cta .btn:hover svg {
+  transform: translateX(3px)
 }
 
 .fcta-meta {
@@ -1865,31 +1889,36 @@ h1 {
 .badge-ico.ig {
   top: -23px;
   left: calc(50% - 23px);
-  background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af)
+  background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af);
+  box-shadow: 0 10px 28px rgba(221, 42, 123, .45)
 }
 
 .badge-ico.fb {
   bottom: 18px;
   left: -10px;
-  background: #1877f2
+  background: #1877f2;
+  box-shadow: 0 10px 28px rgba(24, 119, 242, .45)
 }
 
 .badge-ico.yt {
   bottom: 18px;
   right: -10px;
-  background: #e62117
+  background: #e62117;
+  box-shadow: 0 10px 28px rgba(230, 33, 23, .42)
 }
 
 .badge-ico.wa-i {
   top: 28px;
   left: 16px;
-  background: #1fa855
+  background: #1fa855;
+  box-shadow: 0 10px 28px rgba(31, 168, 85, .42)
 }
 
 .badge-ico.x-i {
   bottom: 24px;
   right: 22px;
-  background: #111827
+  background: #111827;
+  box-shadow: 0 10px 28px rgba(148, 163, 184, .22)
 }
 
 @keyframes orbitSpin {

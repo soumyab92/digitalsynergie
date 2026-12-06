@@ -32,6 +32,13 @@
     els.forEach(function (el) { el.classList.add('in'); });
   }
 
+  // Active nav link highlight
+  var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  d.querySelectorAll('.links a:not(.btn), .drawer nav a').forEach(function (a) {
+    var href = (a.getAttribute('href') || '').split('#')[0].toLowerCase();
+    if (href === page) a.setAttribute('aria-current', 'page');
+  });
+
   // Nav background on scroll
   var nav = d.querySelector('.nav');
   if (nav) {

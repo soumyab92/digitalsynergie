@@ -168,7 +168,11 @@
       '<div class="pback" data-pclose></div>' +
       '<div class="pbox">' +
         '<button class="px" type="button" data-pclose aria-label="Close popup">&times;</button>' +
-        '<div class="pmedia"><img src="assets/images/popup-visual.png" alt="Digital Synergie real estate marketing campaign"></div>' +
+        '<div class="pmedia">' +
+          '<span class="ptag">5+ Years · Real Estate Marketing</span>' +
+          '<img src="assets/images/popup-visual.png" alt="Digital Synergie real estate marketing campaign">' +
+          '<p>Performance ads, WhatsApp automation &amp; landing pages built to turn enquiries into site visits.</p>' +
+        '</div>' +
         '<div class="pform-wrap">' +
           '<h2 id="pm-title">Your Brand Deserves A Fresh Marketing Approach</h2>' +
           '<form class="pform" action="#" method="post">' +

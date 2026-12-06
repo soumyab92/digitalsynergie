@@ -585,6 +585,65 @@ h1 {
   gap: 1rem
 }
 
+.scroll-cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .55rem;
+  margin-top: 2.25rem;
+  text-decoration: none;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #aab8e0;
+  transition: color .25s, transform .25s
+}
+
+.scroll-cue:hover {
+  color: var(--gold2);
+  transform: translateY(2px)
+}
+
+.scroll-cue .mouse {
+  position: relative;
+  width: 24px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, .42);
+  background: rgba(255, 255, 255, .04)
+}
+
+.scroll-cue .mouse i {
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 4px;
+  height: 7px;
+  margin-left: -2px;
+  border-radius: 999px;
+  background: var(--gold);
+  animation: mouseWheel 1.8s var(--ease) infinite
+}
+
+@keyframes mouseWheel {
+  0% {
+    opacity: 0;
+    transform: translateY(0)
+  }
+  25% {
+    opacity: 1
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(12px)
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(16px)
+  }
+}
+
 .play {
   display: inline-flex;
   align-items: center;

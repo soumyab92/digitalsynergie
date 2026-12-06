@@ -112,8 +112,21 @@
     if (m.matches && d.body.classList.contains('menu-open')) setMenu(false);
   });
 
-  // Stat counters
+  // Stat counters + hero scroll parallax
   var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var heroShot = d.querySelector('.hero .shot');
+  if (heroShot && !reduce) {
+    var ticking = false;
+    addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var y = Math.min(scrollY, 600);
+        heroShot.style.transform = 'translateY(' + (y * 0.08).toFixed(1) + 'px)';
+        ticking = false;
+      });
+    }, { passive: true });
+  }
   d.querySelectorAll('[data-count]').forEach(function (el) {
     var to = +el.getAttribute('data-count');
     if (reduce) return;
